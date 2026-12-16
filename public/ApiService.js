@@ -208,42 +208,25 @@ export default class ApiService {
      * Método para deletar um recurso via DELETE usando ID.
      * @param {string} uri - URL base do recurso.
      * @param {string|number} id - ID do recurso a ser deletado.
-     * @returns {Promise<Object|null>} Retorna JSON da resposta ou null se não houver corpo ou erro.
+     * @returns {Promise<Object|null>} Retorna o resultado ou lança um erro se a exclusão falhar.
      */
     async delete(uri, id) {
+        const headers = { Accept: "application/json" };
+        if (this.#token) headers.Authorization = "Bearer " + this.#token;
+        const response = await fetch(uri + "/" + encodeURIComponent(id), {
+            method: "DELETE", headers
+        });
+        const raw = await response.text();
+        let data;
         try {
-            const headers = {
-                "Content-Type": "application/json"
-            };
-
-            if (this.#token) {
-                headers["Authorization"] = `Bearer ${this.#token}`;
-            }
-
-            // Monta URL final com ID
-            const fullUri = `${uri}/${id}`;
-
-            // Executa requisição DELETE
-            console.log("DELETE: " + fullUri);
-            const response = await fetch(fullUri, {
-                method: "DELETE",
-                headers: headers
-            });
-
-            // Verifica sucesso da resposta
-            if (!response.ok) {
-                throw new Error(`Erro HTTP: ${response.status}`);
-            }
-
-            // Tenta converter resposta para JSON, mas se falhar retorna null
-            const jsonObj = await response.json().catch(() => null);
-            console.log("DELETE:", fullUri, jsonObj);
-            return jsonObj;
-
-        } catch (error) {
-            console.error("Erro ao deletar dados:", error.message);
-            return null;  // Retorna null em caso de erro
+            data = raw.trim() ? JSON.parse(raw) : null;
+        } catch {
+            throw new Error("Resposta inválida do servidor (HTTP " + response.status + ").");
         }
+        if (!response.ok || data?.success === false) {
+            throw new Error(data?.error?.message || data?.message || "Falha na exclusão (HTTP " + response.status + ").");
+        }
+        return data ?? { success: true };
     }
 
     /**
