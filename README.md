@@ -6,7 +6,17 @@
 
 Sistema web desenvolvido para gerenciamento de informações acadêmicas, com uma interface voltada ao trabalho de professores. A aplicação integra **front-end, API REST, autenticação JWT e banco de dados MySQL**.
 
-## 🚀 Funcionalidades
+## Roteiro de demonstração
+
+Com a aplicação configurada, entre pela [tela de login](public/Login.html). Acompanhe uma turma desde o cadastro até o lançamento de notas.
+
+1. Cadastre um aluno, um professor e uma disciplina.
+2. Associe o professor e a disciplina a uma turma. Em seguida, matricule o aluno.
+3. Abra [Notas](public/Notas.html) e selecione a matrícula para registrar nota e frequência.
+
+[Documentação da API](API.md) · [Estrutura do banco](docs/banco.sql) · [Cliente HTTP](public/ApiService.js)
+
+## Funcionalidades
 
 - 👨‍🎓 Gerenciamento de alunos
 - 👨‍🏫 Gerenciamento de professores
@@ -83,7 +93,7 @@ composer install
 
 ### 3. Configure o MySQL
 
-Configure o banco de dados utilizado pelo projeto conforme a conexão definida pela aplicação e garanta que as tabelas necessárias estejam criadas antes de iniciar a API.
+Importe [docs/banco.sql](docs/banco.sql) em uma instância MySQL de desenvolvimento para criar o banco `universidadeWeb`. Confira os parâmetros de conexão em [public/index.php](public/index.php).
 
 ### 4. Inicie o servidor
 
@@ -97,7 +107,7 @@ Também é possível iniciar diretamente com:
 php -S localhost:8080 -t public
 ```
 
-Depois acesse a aplicação pelo navegador em `http://localhost:8080`.
+Depois acesse a aplicação pelo navegador em [Login](http://localhost:8080/Login.html).
 
 ## 📁 Estrutura principal
 
