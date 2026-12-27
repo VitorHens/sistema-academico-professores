@@ -10,8 +10,18 @@
     ],
     "autoload": {
         "psr-4": {
-            "Api\\": "src/api/"
-        }
+            "Api\\Controllers\\": "src/api/controllers/",
+            "Api\\Database\\": "src/api/database/",
+            "Api\\Http\\": "src/api/http/",
+            "Api\\Models\\": "src/api/models/",
+            "Api\\Routes\\": "src/api/routes/",
+            "Api\\Server\\": "src/api/server/",
+            "Api\\Services\\": "src/api/services/",
+            "Api\\Middlewares\\": "src/api/middlewares/"
+        },
+        "classmap": [
+            "src/api/dao/"
+        ]
     },
     "require": {
         "slim/slim": "^4.15",

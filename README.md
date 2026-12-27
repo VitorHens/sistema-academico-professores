@@ -95,19 +95,35 @@ composer install
 
 Importe [docs/banco.sql](docs/banco.sql) em uma instância MySQL de desenvolvimento para criar o banco `universidadeWeb`. Confira os parâmetros de conexão em [public/index.php](public/index.php).
 
-### 4. Inicie o servidor
+O servidor lê as variáveis de ambiente `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` e `DB_PASSWORD`. Veja os valores locais em [.env.example](.env.example). O PHP não carrega esse arquivo automaticamente. Exporte as variáveis no terminal antes de iniciar o servidor.
 
-```bash
+### 4. Configure a chave de assinatura e inicie o servidor
+
+Defina uma nova chave aleatória em `JWT_SECRET` antes de iniciar. A chave anterior foi publicada no histórico e deve ser descartada. Use pelo menos 32 bytes e mantenha a mesma chave em todas as instâncias do servidor. Ao trocar a chave, os usuários precisam entrar novamente.
+
+Em PowerShell, para uma sessão local de teste, execute os dois comandos na mesma janela.
+
+```powershell
+$env:JWT_SECRET = php -r "echo bin2hex(random_bytes(32));"
 composer start
 ```
 
-Também é possível iniciar diretamente com:
+Em Bash, use o bloco abaixo.
+
+```bash
+export JWT_SECRET="$(php -r 'echo bin2hex(random_bytes(32));')"
+composer start
+```
+
+Com a variável já configurada, você também pode iniciar diretamente com o servidor do PHP.
 
 ```bash
 php -S localhost:8080 -t public
 ```
 
 Depois acesse a aplicação pelo navegador em [Login](http://localhost:8080/Login.html).
+
+O acesso por nome e ID é destinado à demonstração local com dados fictícios. A chave protege a assinatura dos tokens, mas não transforma o ID em uma senha individual.
 
 ## 📁 Estrutura principal
 

@@ -20,14 +20,14 @@ use Firebase\JWT\SignatureInvalidException;
  */
 class MeuTokenJWT
 {
-    /**
-     * Chave secreta utilizada para assinar
-     * e validar os tokens.
-     *
-     * Em produção recomenda-se utilizar
-     * variável de ambiente.
-     */
-    private const KEY = 'x9S4q0v+V0IjvHkG20uAxaHx1ijj+q1HWjHKv+ohxp/oK+77qyXkVj/l4QYHHTF3';
+    private static function signingKey(): string
+    {
+        $key = getenv('JWT_SECRET');
+        if ($key === false || strlen(trim($key)) < 32) {
+            throw new \RuntimeException('Configure JWT_SECRET com pelo menos 32 bytes.');
+        }
+        return $key;
+    }
 
     /**
      * Algoritmo utilizado para assinatura.
@@ -135,7 +135,7 @@ class MeuTokenJWT
 
         ];
 
-        return JWT::encode($payload, self::KEY, self::ALGORITHM, null, $headers);
+        return JWT::encode($payload, self::signingKey(), self::ALGORITHM, null, $headers);
 
     }
 
@@ -183,7 +183,7 @@ class MeuTokenJWT
              * - expiração
              * - nbf
              */
-            $payloadValido = JWT::decode($token, new Key(self::KEY, self::ALGORITHM));
+            $payloadValido = JWT::decode($token, new Key(self::signingKey(), self::ALGORITHM));
 
             /**
              * Valida ISS.

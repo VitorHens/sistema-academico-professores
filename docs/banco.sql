@@ -125,4 +125,4 @@ insert into notas_frequencia (nota, fre, matr_id) values
     (100,100,7),
     (60,75,8)
 
-;s
+;

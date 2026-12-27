@@ -31,10 +31,11 @@ $builder->useAutowiring(true);
 // utilizamos quando queremos que uma instância seja utilizada sempre que necessário e não varias instâncias.
 
 $mysqlDatabase = new MysqlDatabase([
-    'host' => 'localhost',
-    'user' => 'root',
-    'password' => '',
-    'database' => 'universidadeWeb',
+    'host' => getenv('DB_HOST') ?: '127.0.0.1',
+    'port' => (int) (getenv('DB_PORT') ?: 3306),
+    'user' => getenv('DB_USER') ?: 'root',
+    'password' => (string) getenv('DB_PASSWORD'),
+    'database' => getenv('DB_NAME') ?: 'universidadeWeb',
 ]);
 
 // Constrói o container com todas as configurações definidas
